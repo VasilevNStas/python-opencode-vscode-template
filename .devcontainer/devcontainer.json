@@ -13,13 +13,15 @@
     "workspaceFolder": "/home/developer/project",
     // Под кем мы будем работать внутри, совпадает с пользователем в Dockerfile
     "remoteUser": "developer",
+    // предварительно создадим папку где будет храниться история диалогов с LLM
+    "initializeCommand": "mkdir -p ${localWorkspaceFolder}/.opencode-history",
     // Дополнительные монтирования (История и Конфиг)
     "mounts": [
         // 1. История диалогов
         // Создаем папку .opencode-history в проекте, внутри контейнера она будет выглядеть как папка логов
         "source=${localWorkspaceFolder}/.opencode-history,target=/home/developer/.local/share/opencode,type=bind,consistency=cached",
         // 2. Конфигурация (опционально)
-        // Если вы хотите хранить файл настроек opencode.yaml прямо в проекте
+        // Если хотим хранить файл настроек opencode.yaml прямо в проекте
         "source=${localWorkspaceFolder}/.devcontainer/opencode-config,target=/home/developer/.config/opencode,type=bind,consistency=cached"
     ],
     "remoteEnv": {
@@ -41,7 +43,8 @@
             "settings": {
                 "[python]": {
                     "editor.defaultFormatter": "charliermarsh.ruff",
-                    "editor.formatOnSave": true
+                    "editor.formatOnSave": true,
+                    "python.defaultInterpreterPath": "/usr/local/bin/python"
                 }
             }
         }
